@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
+import { TicketData, Ticket } from '../tickets/ticket-data';
+
 @Component({
   selector: 'app-dashboard',
   standalone: true,
@@ -42,40 +44,42 @@ export class Dashboard {
     { title: 'Escalated', value: 20, icon: 'warning', color: 'red', change: '-2.3%' },
   ];
 
-  recentTickets = [
-    {
-      id: 'TKT-1001',
-      subject: 'Damaged product received',
-      customer: 'John Smith',
-      priority: 'High',
-      status: 'Open',
-      createdAt: new Date(Date.now() - 2 * 86400000),
-    },
-    {
-      id: 'TKT-1002',
-      subject: 'Refund request',
-      customer: 'Sarah Johnson',
-      priority: 'Medium',
-      status: 'Pending',
-      createdAt: new Date(Date.now() - 5 * 86400000),
-    },
-    {
-      id: 'TKT-1003',
-      subject: 'Order not delivered',
-      customer: 'Michael Brown',
-      priority: 'High',
-      status: 'Escalated',
-      createdAt: new Date(Date.now() - 15 * 86400000),
-    },
-    {
-      id: 'TKT-1004',
-      subject: 'Product replacement',
-      customer: 'Emily Davis',
-      priority: 'Low',
-      status: 'Resolved',
-      createdAt: new Date(Date.now() - 45 * 86400000),
-    },
-  ];
+  // recentTickets = [
+  //   {
+  //     id: 'TKT-1001',
+  //     subject: 'Damaged product received',
+  //     customer: 'John Smith',
+  //     priority: 'High',
+  //     status: 'Open',
+  //     createdAt: new Date(Date.now() - 2 * 86400000),
+  //   },
+  //   {
+  //     id: 'TKT-1002',
+  //     subject: 'Refund request',
+  //     customer: 'Sarah Johnson',
+  //     priority: 'Medium',
+  //     status: 'Pending',
+  //     createdAt: new Date(Date.now() - 5 * 86400000),
+  //   },
+  //   {
+  //     id: 'TKT-1003',
+  //     subject: 'Order not delivered',
+  //     customer: 'Michael Brown',
+  //     priority: 'High',
+  //     status: 'Escalated',
+  //     createdAt: new Date(Date.now() - 15 * 86400000),
+  //   },
+  //   {
+  //     id: 'TKT-1004',
+  //     subject: 'Product replacement',
+  //     customer: 'Emily Davis',
+  //     priority: 'Low',
+  //     status: 'Resolved',
+  //     createdAt: new Date(Date.now() - 45 * 86400000),
+  //   },
+  // ];
+
+  
 
   notifications = [
     {
@@ -97,6 +101,12 @@ export class Dashboard {
       unread: false,
     },
   ];
+
+  constructor(private ticketData: TicketData) {}
+
+  get recentTickets(): Ticket[] {
+  return this.ticketData.getTickets().slice(0, 4);
+}
 
   // Toggle notifications popup
   toggleNotifications(): void {
