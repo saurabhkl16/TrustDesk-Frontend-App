@@ -1,0 +1,170 @@
+
+<div class="tickets-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Tickets</h1>
+      <p>Manage and track all customer support tickets</p>
+    </div>
+
+    <button class="create-ticket-btn">
+      <span class="material-symbols-outlined">add</span>
+      Create Ticket
+    </button>
+  </div>
+
+  <!-- Statistics -->
+  <div class="stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <span class="material-symbols-outlined">confirmation_number</span>
+      </div>
+      <div>
+        <p>Total Tickets</p>
+        <h2>{{ totalTickets }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">
+        <span class="material-symbols-outlined">schedule</span>
+      </div>
+      <div>
+        <p>Open Tickets</p>
+        <h2>{{ openTickets }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon red">
+        <span class="material-symbols-outlined">warning</span>
+      </div>
+      <div>
+        <p>Escalated Tickets</p>
+        <h2>{{ escalatedTickets }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <span class="material-symbols-outlined">check_circle</span>
+      </div>
+      <div>
+        <p>Resolved Tickets</p>
+        <h2>{{ resolvedTickets }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tickets Table -->
+  <div class="tickets-card">
+
+    <div class="table-header">
+      <div>
+        <h2>All Tickets</h2>
+        <p>View and manage customer support requests</p>
+      </div>
+
+      <div class="filters">
+
+        <div class="search-box">
+          <span class="material-symbols-outlined">search</span>
+          <input
+            type="text"
+            placeholder="Search tickets..."
+            [(ngModel)]="searchTerm">
+        </div>
+
+        <select [(ngModel)]="selectedPriority">
+          <option value="all">All Priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+
+        <select [(ngModel)]="selectedStatus">
+          <option value="all">All Statuses</option>
+          <option value="open">Open</option>
+          <option value="pending">Pending</option>
+          <option value="escalated">Escalated</option>
+          <option value="resolved">Resolved</option>
+        </select>
+
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+
+        <thead>
+          <tr>
+            <th>Ticket ID</th>
+            <th>Subject</th>
+            <th>Customer</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Created Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let ticket of filteredTickets">
+
+            <td>
+              <a [routerLink]="['/tickets', ticket.id]" class="ticket-link">
+                {{ ticket.id }}
+              </a>
+            </td>
+
+            <td class="subject-cell">{{ ticket.subject }}</td>
+            <td>{{ ticket.customer }}</td>
+            <td>{{ ticket.category }}</td>
+
+            <td>
+              <span class="priority-badge"
+                    [ngClass]="ticket.priority.toLowerCase()">
+                {{ ticket.priority }}
+              </span>
+            </td>
+
+            <td>
+              <span class="status-badge"
+                    [ngClass]="ticket.status.toLowerCase()">
+                {{ ticket.status }}
+              </span>
+            </td>
+
+            <td>{{ ticket.createdAt | date:'mediumDate' }}</td>
+
+            <td>
+              <a [routerLink]="['/tickets', ticket.id]" class="view-btn">
+                View Details
+              </a>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredTickets.length === 0">
+            <td colspan="8" class="empty-state">
+              No matching tickets found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+
+    <div class="table-footer">
+      Showing {{ filteredTickets.length }} of {{ totalTickets }} tickets
+    </div>
+
+  </div>
+
+</div>
