@@ -5,6 +5,7 @@ import { ForgotPassword } from './features/auth/forgot-password/forgot-password'
 import { Dashboard } from './features/dashboard/dashboard';
 import { TicketDetails } from './features/tickets/ticket-details/ticket-details';
 import { TicketList } from './features/tickets/ticket-list/ticket-list';
+import { AiAssistant } from './features/ai-assistant/ai-assistant';
 
 export const routes: Routes = [
   { path: '', component: Login },
@@ -15,9 +16,9 @@ export const routes: Routes = [
   },
   { path: 'dashboard', component: Dashboard },
   { path: 'tickets', component: TicketList },
+  { path: 'ai-assistant', component: AiAssistant },
 
     // Temporary redirects until pages are created
-  { path: 'ai-assistant', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'knowledge-base', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'approvals', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'audit-logs', redirectTo: 'dashboard', pathMatch: 'full' },
