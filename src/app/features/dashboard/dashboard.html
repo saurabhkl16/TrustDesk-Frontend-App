@@ -209,12 +209,17 @@
                 <th>Customer</th>
                 <th>Priority</th>
                 <th>Status</th>
+                <th>Action</th>
               </tr>
             </thead>
 
             <tbody>
               <tr *ngFor="let ticket of filteredTickets">
-                <td class="ticket-id">{{ ticket.id }}</td>
+                <td>
+                  <a [routerLink]="['/tickets', ticket.id]" class="ticket-link">
+                    {{ ticket.id }}
+                  </a>
+                </td>
                 <td>{{ ticket.subject }}</td>
                 <td>{{ ticket.customer }}</td>
 
@@ -230,6 +235,12 @@
                   <span class="status-badge" [ngClass]="ticket.status.toLowerCase()">
                     {{ ticket.status }}
                   </span>
+                </td>
+
+                <td>
+                  <a [routerLink]="['/tickets', ticket.id]" class="view-details-btn">
+                    View Details
+                  </a>
                 </td>
               </tr>
               <tr *ngIf="filteredTickets.length === 0">

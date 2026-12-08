@@ -772,3 +772,28 @@ td {
   background: #dcfce7;
   color: #16a34a;
 }
+
+.ticket-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ticket-link:hover {
+  text-decoration: underline;
+}
+
+.view-details-btn {
+  display: inline-block;
+  padding: 7px 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.view-details-btn:hover {
+  background: #dbeafe;
+}

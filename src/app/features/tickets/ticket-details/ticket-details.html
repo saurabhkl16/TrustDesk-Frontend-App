@@ -1,1 +1,107 @@
-<p>ticket-details works!</p>
+
+<div class="ticket-details-page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <a routerLink="/dashboard" class="back-link">
+        <span class="material-symbols-outlined">arrow_back</span>
+        Back to Dashboard
+      </a>
+
+      <h1>Ticket Details</h1>
+      <p>View and manage customer support ticket</p>
+    </div>
+
+    <span class="ticket-id">{{ ticketId }}</span>
+  </div>
+
+  <!-- Ticket Information -->
+  <div class="details-grid">
+
+    <div class="main-content">
+
+      <div class="details-card">
+        <div class="card-header">
+          <h2>{{ ticket.subject }}</h2>
+          <span class="status-badge"
+                [ngClass]="ticket.status.toLowerCase()">
+            {{ ticket.status }}
+          </span>
+        </div>
+
+        <div class="ticket-description">
+          <h3>Description</h3>
+          <p>{{ ticket.description }}</p>
+        </div>
+
+        <div class="ticket-meta">
+          <div>
+            <label>Priority</label>
+            <span class="priority-badge"
+                  [ngClass]="ticket.priority.toLowerCase()">
+              {{ ticket.priority }}
+            </span>
+          </div>
+
+          <div>
+            <label>Category</label>
+            <strong>{{ ticket.category }}</strong>
+          </div>
+
+          <div>
+            <label>Order ID</label>
+            <strong>{{ ticket.orderId }}</strong>
+          </div>
+
+          <div>
+            <label>Created At</label>
+            <strong>{{ ticket.createdAt | date:'medium' }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Assistant -->
+      <div class="ai-card">
+        <div class="ai-heading">
+          <span class="material-symbols-outlined">smart_toy</span>
+          <div>
+            <h2>AI Support Assistant</h2>
+            <p>AI-powered ticket analysis and response</p>
+          </div>
+        </div>
+
+        <div class="ai-placeholder">
+          <span class="material-symbols-outlined">psychology</span>
+          <h3>AI Analysis</h3>
+          <p>AI triage and knowledge-based response will appear here.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Customer Information -->
+    <div class="customer-card">
+      <h2>Customer Information</h2>
+
+      <div class="customer-avatar">
+        {{ ticket.customer.charAt(0) }}
+      </div>
+
+      <h3>{{ ticket.customer }}</h3>
+      <p>{{ ticket.email }}</p>
+
+      <div class="customer-info">
+        <label>Customer Name</label>
+        <strong>{{ ticket.customer }}</strong>
+
+        <label>Email Address</label>
+        <strong>{{ ticket.email }}</strong>
+
+        <label>Order ID</label>
+        <strong>{{ ticket.orderId }}</strong>
+      </div>
+    </div>
+
+  </div>
+</div>
