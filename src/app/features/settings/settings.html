@@ -1,0 +1,137 @@
+
+<div class="settings-page">
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div>
+      <a routerLink="/dashboard" class="back-link">
+        ← Dashboard
+      </a>
+
+      <h1>Settings</h1>
+
+      <p>
+        Manage your account, workspace and application preferences.
+      </p>
+    </div>
+  </header>
+
+  <div class="settings-layout">
+
+    <!-- Settings Sidebar -->
+    <aside class="settings-sidebar">
+
+      <button
+        class="settings-nav-item"
+        [class.active]="activeSection === 'profile'"
+        (click)="setActiveSection('profile')"
+      >
+        <span class="material-symbols-outlined">person</span>
+        Profile
+      </button>
+
+      <button
+        class="settings-nav-item"
+        [class.active]="activeSection === 'workspace'"
+        (click)="setActiveSection('workspace')"
+      >
+        <span class="material-symbols-outlined">business</span>
+        Workspace
+      </button>
+
+      <button
+        class="settings-nav-item"
+        [class.active]="activeSection === 'notifications'"
+        (click)="setActiveSection('notifications')"
+      >
+        <span class="material-symbols-outlined">notifications</span>
+        Notifications
+      </button>
+
+      <button
+        class="settings-nav-item"
+        [class.active]="activeSection === 'security'"
+        (click)="setActiveSection('security')"
+      >
+        <span class="material-symbols-outlined">security</span>
+        Security
+      </button>
+
+    </aside>
+
+    <!-- Settings Content -->
+    <main class="settings-content">
+
+      <!-- Profile -->
+      <section *ngIf="activeSection === 'profile'">
+        <div class="content-heading">
+          <h2>Profile Settings</h2>
+          <p>Manage your personal account information.</p>
+        </div>
+
+        <div class="settings-empty-state">
+          <span class="material-symbols-outlined">account_circle</span>
+          <h3>Profile information unavailable</h3>
+          <p>
+            Connect the user profile API to view and update your
+            account information.
+          </p>
+        </div>
+      </section>
+
+      <!-- Workspace -->
+      <section *ngIf="activeSection === 'workspace'">
+        <div class="content-heading">
+          <h2>Workspace Settings</h2>
+          <p>Manage your organization's workspace preferences.</p>
+        </div>
+
+        <div class="settings-empty-state">
+          <span class="material-symbols-outlined">business</span>
+          <h3>Workspace information unavailable</h3>
+          <p>
+            Connect the workspace API to view and manage
+            workspace information.
+          </p>
+        </div>
+      </section>
+
+      <!-- Notifications -->
+      <section *ngIf="activeSection === 'notifications'">
+        <div class="content-heading">
+          <h2>Notification Settings</h2>
+          <p>Manage how application notifications are delivered.</p>
+        </div>
+
+        <div class="settings-empty-state">
+          <span class="material-symbols-outlined">notifications_active</span>
+          <h3>Notification preferences unavailable</h3>
+          <p>
+            Connect the notification preferences API to view
+            and update your notification settings.
+          </p>
+        </div>
+      </section>
+
+      <!-- Security -->
+      <section *ngIf="activeSection === 'security'">
+        <div class="content-heading">
+          <h2>Security Settings</h2>
+          <p>Manage account security and authentication preferences.</p>
+        </div>
+
+        <div class="settings-empty-state">
+          <span class="material-symbols-outlined">shield</span>
+          <h3>Security settings unavailable</h3>
+          <p>
+            Connect the authentication and security APIs to view
+            and manage security settings.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+</div>

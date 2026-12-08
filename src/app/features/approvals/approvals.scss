@@ -1,0 +1,192 @@
+
+.approvals-page {
+  min-height: 100vh;
+  padding: 32px;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.page-header {
+  margin-bottom: 28px;
+
+  h1 {
+    margin: 12px 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+  }
+}
+
+.back-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.approval-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.overview-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: #8290a5;
+    font-size: 12px;
+  }
+}
+
+.overview-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+
+  .material-symbols-outlined {
+    font-size: 24px;
+  }
+
+  &.pending {
+    background: #fff7e8;
+    color: #d97706;
+  }
+
+  &.approved {
+    background: #eaf8ef;
+    color: #16a34a;
+  }
+
+  &.rejected {
+    background: #fff0f0;
+    color: #dc2626;
+  }
+}
+
+.approval-section {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.section-header {
+  margin-bottom: 22px;
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: #8290a5;
+    font-size: 13px;
+  }
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.filter-btn {
+  padding: 9px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: not-allowed;
+
+  &.active {
+    border-color: #2563eb;
+    background: #eff4ff;
+    color: #2563eb;
+  }
+}
+
+.empty-state {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+  text-align: center;
+  border: 1px dashed #dce3ed;
+  border-radius: 10px;
+  background: #fafbfd;
+
+  h3 {
+    margin: 16px 0 7px;
+    color: #334155;
+    font-size: 16px;
+  }
+
+  p {
+    max-width: 400px;
+    margin: 0;
+    color: #8290a5;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+.empty-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #eff4ff;
+  color: #2563eb;
+
+  .material-symbols-outlined {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 850px) {
+  .approval-overview {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .approvals-page {
+    padding: 18px;
+  }
+
+  .approval-section {
+    padding: 17px;
+  }
+}

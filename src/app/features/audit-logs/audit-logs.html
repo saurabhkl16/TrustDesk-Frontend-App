@@ -1,0 +1,99 @@
+
+<div class="audit-page">
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div>
+      <a routerLink="/dashboard" class="back-link">
+        ← Dashboard
+      </a>
+
+      <h1>Audit Logs</h1>
+
+      <p>
+        Track user activities, system events and AI-driven actions.
+      </p>
+    </div>
+  </header>
+
+  <!-- Audit Overview -->
+  <section class="audit-overview">
+
+    <div class="overview-card">
+      <div class="overview-icon activity">
+        <span class="material-symbols-outlined">history</span>
+      </div>
+
+      <div>
+        <h3>Activity History</h3>
+        <p>Recorded system activities</p>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="overview-icon security">
+        <span class="material-symbols-outlined">security</span>
+      </div>
+
+      <div>
+        <h3>Security Events</h3>
+        <p>Security-related events</p>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="overview-icon ai">
+        <span class="material-symbols-outlined">smart_toy</span>
+      </div>
+
+      <div>
+        <h3>AI Actions</h3>
+        <p>AI operations and decisions</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Audit Records -->
+  <section class="audit-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Activity Records</h2>
+        <p>Review the recorded activities across your workspace.</p>
+      </div>
+
+      <button class="export-btn" disabled>
+        <span class="material-symbols-outlined">download</span>
+        Export Logs
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="audit-search">
+      <span class="material-symbols-outlined">search</span>
+
+      <input
+        type="text"
+        placeholder="Search audit logs..."
+        disabled
+      />
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state">
+      <div class="empty-icon">
+        <span class="material-symbols-outlined">manage_search</span>
+      </div>
+
+      <h3>No audit records loaded</h3>
+
+      <p>
+        Connect the Audit Logs API to view actual user activities,
+        system events and AI action history.
+      </p>
+    </div>
+
+  </section>
+
+</div>

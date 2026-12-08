@@ -1,0 +1,91 @@
+
+<div class="approvals-page">
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div>
+      <a routerLink="/dashboard" class="back-link">
+        ← Dashboard
+      </a>
+
+      <h1>Approvals</h1>
+
+      <p>
+        Review and manage support actions that require human approval.
+      </p>
+    </div>
+  </header>
+
+  <!-- Approval Overview -->
+  <section class="approval-overview">
+
+    <div class="overview-card">
+      <div class="overview-icon pending">
+        <span class="material-symbols-outlined">pending_actions</span>
+      </div>
+
+      <div>
+        <h3>Pending Approvals</h3>
+        <p>Awaiting review</p>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="overview-icon approved">
+        <span class="material-symbols-outlined">task_alt</span>
+      </div>
+
+      <div>
+        <h3>Approved</h3>
+        <p>Completed decisions</p>
+      </div>
+    </div>
+
+    <div class="overview-card">
+      <div class="overview-icon rejected">
+        <span class="material-symbols-outlined">cancel</span>
+      </div>
+
+      <div>
+        <h3>Rejected</h3>
+        <p>Declined requests</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Approval Requests -->
+  <section class="approval-section">
+
+    <div class="section-header">
+      <div>
+        <h2>Approval Requests</h2>
+        <p>Review AI-suggested actions before execution.</p>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-row">
+      <button class="filter-btn active" disabled>All Requests</button>
+      <button class="filter-btn" disabled>Pending</button>
+      <button class="filter-btn" disabled>Approved</button>
+      <button class="filter-btn" disabled>Rejected</button>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state">
+      <div class="empty-icon">
+        <span class="material-symbols-outlined">verified_user</span>
+      </div>
+
+      <h3>No approval requests loaded</h3>
+
+      <p>
+        Connect the Approvals API to view actual requests,
+        review decisions and approval history.
+      </p>
+    </div>
+
+  </section>
+
+</div>

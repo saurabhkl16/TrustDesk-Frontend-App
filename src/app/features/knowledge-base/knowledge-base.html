@@ -1,0 +1,76 @@
+
+<div class="knowledge-page">
+
+  <!-- Page Header -->
+  <header class="knowledge-header">
+    <div>
+      <a routerLink="/dashboard" class="back-link">
+        ← Dashboard
+      </a>
+
+      <h1>Knowledge Base</h1>
+
+      <p>
+        Manage and access your organization's support policies and documents.
+      </p>
+    </div>
+
+    <button class="add-document-btn" disabled>
+      <span class="material-symbols-outlined">add</span>
+      Add Document
+    </button>
+  </header>
+
+  <!-- Search Section -->
+  <section class="search-card">
+    <div class="search-heading">
+      <div class="search-icon">
+        <span class="material-symbols-outlined">menu_book</span>
+      </div>
+
+      <div>
+        <h2>Search Knowledge Base</h2>
+        <p>Find relevant policies and support documentation.</p>
+      </div>
+    </div>
+
+    <div class="knowledge-search">
+      <span class="material-symbols-outlined">search</span>
+
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        placeholder="Search policies, documents or keywords..."
+      />
+
+      <button *ngIf="searchTerm" (click)="searchTerm = ''">
+        Clear
+      </button>
+    </div>
+  </section>
+
+  <!-- Documents Section -->
+  <section class="documents-section">
+
+    <div class="section-heading">
+      <div>
+        <h2>Knowledge Documents</h2>
+        <p>Documents available in your support knowledge base.</p>
+      </div>
+    </div>
+
+    <div class="empty-state">
+      <div class="empty-icon">
+        <span class="material-symbols-outlined">description</span>
+      </div>
+
+      <h3>No documents loaded</h3>
+
+      <p>
+        Connect the Knowledge Base API to view and manage actual documents.
+      </p>
+    </div>
+
+  </section>
+
+</div>
