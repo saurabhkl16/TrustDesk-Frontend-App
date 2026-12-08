@@ -1,6 +1,4 @@
-
 <div class="tickets-page">
-
   <!-- Page Header -->
   <div class="page-header">
     <div>
@@ -8,7 +6,7 @@
       <p>Manage and track all customer support tickets</p>
     </div>
 
-    <button class="create-ticket-btn">
+    <button class="create-ticket-btn" (click)="toggleCreateForm()">
       <span class="material-symbols-outlined">add</span>
       Create Ticket
     </button>
@@ -16,7 +14,6 @@
 
   <!-- Statistics -->
   <div class="stats-grid">
-
     <div class="stat-card">
       <div class="stat-icon blue">
         <span class="material-symbols-outlined">confirmation_number</span>
@@ -56,12 +53,102 @@
         <h2>{{ resolvedTickets }}</h2>
       </div>
     </div>
+  </div>
 
+  <!-- Create Ticket Form -->
+  <div class="create-ticket-card" *ngIf="showCreateForm">
+    <div class="form-header">
+      <div>
+        <h2>Create New Ticket</h2>
+        <p>Enter customer and issue details</p>
+      </div>
+
+      <button type="button" class="close-btn" (click)="toggleCreateForm()">×</button>
+    </div>
+
+    <form #ticketForm="ngForm" (ngSubmit)="createTicket(); ticketForm.resetForm()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Customer Name *</label>
+          <input
+            type="text"
+            name="customer"
+            [(ngModel)]="newTicket.customer"
+            placeholder="Enter customer name"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Customer Email *</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="newTicket.email"
+            placeholder="Enter email address"
+            required
+            email
+          />
+        </div>
+
+        <div class="form-group full-width">
+          <label>Ticket Subject *</label>
+          <input
+            type="text"
+            name="subject"
+            [(ngModel)]="newTicket.subject"
+            placeholder="Enter ticket subject"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Category</label>
+          <select name="category" [(ngModel)]="newTicket.category">
+            <option value="Refund">Refund</option>
+            <option value="Shipping">Shipping</option>
+            <option value="Warranty">Warranty</option>
+            <option value="Payment">Payment</option>
+            <option value="Replacement">Replacement</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Priority</label>
+          <select name="priority" [(ngModel)]="newTicket.priority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Ticket Description *</label>
+          <textarea
+            name="description"
+            [(ngModel)]="newTicket.description"
+            rows="4"
+            placeholder="Describe the customer's issue..."
+            required
+          >
+          </textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" (click)="toggleCreateForm()">Cancel</button>
+
+        <button type="submit" class="submit-btn" [disabled]="ticketForm.invalid">
+          <span class="material-symbols-outlined">add</span>
+          Create Ticket
+        </button>
+      </div>
+    </form>
   </div>
 
   <!-- Tickets Table -->
   <div class="tickets-card">
-
     <div class="table-header">
       <div>
         <h2>All Tickets</h2>
@@ -69,13 +156,9 @@
       </div>
 
       <div class="filters">
-
         <div class="search-box">
           <span class="material-symbols-outlined">search</span>
-          <input
-            type="text"
-            placeholder="Search tickets..."
-            [(ngModel)]="searchTerm">
+          <input type="text" placeholder="Search tickets..." [(ngModel)]="searchTerm" />
         </div>
 
         <select [(ngModel)]="selectedPriority">
@@ -92,13 +175,11 @@
           <option value="escalated">Escalated</option>
           <option value="resolved">Resolved</option>
         </select>
-
       </div>
     </div>
 
     <div class="table-responsive">
       <table>
-
         <thead>
           <tr>
             <th>Ticket ID</th>
@@ -113,9 +194,7 @@
         </thead>
 
         <tbody>
-
           <tr *ngFor="let ticket of filteredTickets">
-
             <td>
               <a [routerLink]="['/tickets', ticket.id]" class="ticket-link">
                 {{ ticket.id }}
@@ -127,44 +206,33 @@
             <td>{{ ticket.category }}</td>
 
             <td>
-              <span class="priority-badge"
-                    [ngClass]="ticket.priority.toLowerCase()">
+              <span class="priority-badge" [ngClass]="ticket.priority.toLowerCase()">
                 {{ ticket.priority }}
               </span>
             </td>
 
             <td>
-              <span class="status-badge"
-                    [ngClass]="ticket.status.toLowerCase()">
+              <span class="status-badge" [ngClass]="ticket.status.toLowerCase()">
                 {{ ticket.status }}
               </span>
             </td>
 
-            <td>{{ ticket.createdAt | date:'mediumDate' }}</td>
+            <td>{{ ticket.createdAt | date: 'mediumDate' }}</td>
 
             <td>
-              <a [routerLink]="['/tickets', ticket.id]" class="view-btn">
-                View Details
-              </a>
+              <a [routerLink]="['/tickets', ticket.id]" class="view-btn"> View Details </a>
             </td>
-
           </tr>
 
           <tr *ngIf="filteredTickets.length === 0">
-            <td colspan="8" class="empty-state">
-              No matching tickets found.
-            </td>
+            <td colspan="8" class="empty-state">No matching tickets found.</td>
           </tr>
-
         </tbody>
-
       </table>
     </div>
 
     <div class="table-footer">
       Showing {{ filteredTickets.length }} of {{ totalTickets }} tickets
     </div>
-
   </div>
-
 </div>

@@ -1,107 +1,89 @@
 
-<div class="ticket-details-page">
+<div class="ticket-details-page" *ngIf="ticket as currentTicket; else ticketNotFound">
 
-  <!-- Header -->
   <div class="page-header">
     <div>
-      <a routerLink="/dashboard" class="back-link">
-        <span class="material-symbols-outlined">arrow_back</span>
-        Back to Dashboard
+      <a routerLink="/tickets" class="back-link">
+        ← Back to Tickets
       </a>
-
-      <h1>Ticket Details</h1>
-      <p>View and manage customer support ticket</p>
+      <h1>{{ currentTicket.subject }}</h1>
+      <p>Ticket ID: {{ currentTicket.id }}</p>
     </div>
-
-    <span class="ticket-id">{{ ticketId }}</span>
   </div>
 
-  <!-- Ticket Information -->
   <div class="details-grid">
 
-    <div class="main-content">
+    <div class="details-card">
+      <h3>Ticket Information</h3>
 
-      <div class="details-card">
-        <div class="card-header">
-          <h2>{{ ticket.subject }}</h2>
-          <span class="status-badge"
-                [ngClass]="ticket.status.toLowerCase()">
-            {{ ticket.status }}
-          </span>
-        </div>
-
-        <div class="ticket-description">
-          <h3>Description</h3>
-          <p>{{ ticket.description }}</p>
-        </div>
-
-        <div class="ticket-meta">
-          <div>
-            <label>Priority</label>
-            <span class="priority-badge"
-                  [ngClass]="ticket.priority.toLowerCase()">
-              {{ ticket.priority }}
-            </span>
-          </div>
-
-          <div>
-            <label>Category</label>
-            <strong>{{ ticket.category }}</strong>
-          </div>
-
-          <div>
-            <label>Order ID</label>
-            <strong>{{ ticket.orderId }}</strong>
-          </div>
-
-          <div>
-            <label>Created At</label>
-            <strong>{{ ticket.createdAt | date:'medium' }}</strong>
-          </div>
-        </div>
+      <div class="detail-item">
+        <span>Ticket ID</span>
+        <strong>{{ currentTicket.id }}</strong>
       </div>
 
-      <!-- AI Assistant -->
-      <div class="ai-card">
-        <div class="ai-heading">
-          <span class="material-symbols-outlined">smart_toy</span>
-          <div>
-            <h2>AI Support Assistant</h2>
-            <p>AI-powered ticket analysis and response</p>
-          </div>
-        </div>
-
-        <div class="ai-placeholder">
-          <span class="material-symbols-outlined">psychology</span>
-          <h3>AI Analysis</h3>
-          <p>AI triage and knowledge-based response will appear here.</p>
-        </div>
+      <div class="detail-item">
+        <span>Subject</span>
+        <strong>{{ currentTicket.subject }}</strong>
       </div>
 
+      <div class="detail-item">
+        <span>Category</span>
+        <strong>{{ currentTicket.category }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Priority</span>
+        <strong>{{ currentTicket.priority }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Status</span>
+        <strong>{{ currentTicket.status }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Order ID</span>
+        <strong>{{ currentTicket.orderId || 'Not available' }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Created At</span>
+        <strong>{{ currentTicket.createdAt | date:'medium' }}</strong>
+      </div>
+
+      <div class="description-section">
+        <h4>Description</h4>
+        <p>{{ currentTicket.description }}</p>
+      </div>
     </div>
 
-    <!-- Customer Information -->
-    <div class="customer-card">
-      <h2>Customer Information</h2>
+    <div class="details-card">
+      <h3>Customer Information</h3>
 
-      <div class="customer-avatar">
-        {{ ticket.customer.charAt(0) }}
+      <div class="detail-item">
+        <span>Customer Name</span>
+        <strong>{{ currentTicket.customer }}</strong>
       </div>
 
-      <h3>{{ ticket.customer }}</h3>
-      <p>{{ ticket.email }}</p>
-
-      <div class="customer-info">
-        <label>Customer Name</label>
-        <strong>{{ ticket.customer }}</strong>
-
-        <label>Email Address</label>
-        <strong>{{ ticket.email }}</strong>
-
-        <label>Order ID</label>
-        <strong>{{ ticket.orderId }}</strong>
+      <div class="detail-item">
+        <span>Email Address</span>
+        <strong>{{ currentTicket.email }}</strong>
       </div>
+    </div>
+
+    <div class="details-card ai-card">
+      <h3>AI Assistant</h3>
+      <p>AI-powered ticket analysis and response suggestions will appear here.</p>
+      <span class="coming-soon">Coming Soon</span>
     </div>
 
   </div>
 </div>
+
+<ng-template #ticketNotFound>
+  <div class="ticket-not-found">
+    <h2>Ticket Not Found</h2>
+    <p>The requested ticket does not exist.</p>
+    <a routerLink="/tickets">Back to Tickets</a>
+  </div>
+</ng-template>
