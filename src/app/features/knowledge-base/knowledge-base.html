@@ -55,20 +55,93 @@
     <div class="section-heading">
       <div>
         <h2>Knowledge Documents</h2>
-        <p>Documents available in your support knowledge base.</p>
+        <p>
+          {{ filteredDocuments.length }} documents available
+        </p>
       </div>
     </div>
 
-    <div class="empty-state">
+    <!-- Loading State -->
+    <div class="empty-state" *ngIf="isLoading">
+      <span class="material-symbols-outlined">progress_activity</span>
+      <h3>Loading documents...</h3>
+      <p>Please wait while we fetch knowledge documents.</p>
+    </div>
+
+    <!-- Error State -->
+    <div class="empty-state" *ngIf="!isLoading && errorMessage">
+      <span class="material-symbols-outlined">error</span>
+      <h3>Unable to load documents</h3>
+      <p>{{ errorMessage }}</p>
+
+      <button (click)="loadKnowledge()">
+        Retry
+      </button>
+    </div>
+
+    <!-- Empty State -->
+    <div
+      class="empty-state"
+      *ngIf="!isLoading && !errorMessage && filteredDocuments.length === 0"
+    >
       <div class="empty-icon">
         <span class="material-symbols-outlined">description</span>
       </div>
 
-      <h3>No documents loaded</h3>
+      <h3>
+        {{ searchTerm ? 'No matching documents found' : 'No documents available' }}
+      </h3>
 
       <p>
-        Connect the Knowledge Base API to view and manage actual documents.
+        {{
+          searchTerm
+            ? 'Try searching with another keyword.'
+            : 'No knowledge documents are available in the backend.'
+        }}
       </p>
+    </div>
+
+    <!-- Actual API Documents -->
+    <div
+      class="documents-grid"
+      *ngIf="!isLoading && !errorMessage && filteredDocuments.length > 0"
+    >
+
+      <article
+        class="document-card"
+        *ngFor="let document of filteredDocuments"
+      >
+
+        <div class="document-card-header">
+          <div class="document-icon">
+            <span class="material-symbols-outlined">description</span>
+          </div>
+
+          <span class="document-version">
+            v{{ document.version }}
+          </span>
+        </div>
+
+        <h3>{{ document.title }}</h3>
+
+        <p class="document-id">
+          {{ document.docId }}
+        </p>
+
+        <p class="document-content">
+          {{ document.content }}
+        </p>
+
+        <div class="document-meta">
+          <span>{{ document.audience }}</span>
+
+          <span>
+            {{ document.updatedAt | date:'mediumDate' }}
+          </span>
+        </div>
+
+      </article>
+
     </div>
 
   </section>
