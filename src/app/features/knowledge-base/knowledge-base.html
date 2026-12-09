@@ -1,25 +1,120 @@
-
 <div class="knowledge-page">
-
   <!-- Page Header -->
   <header class="knowledge-header">
     <div>
-      <a routerLink="/dashboard" class="back-link">
-        ← Dashboard
-      </a>
-
+      <a routerLink="/dashboard" class="back-link">← Dashboard</a>
       <h1>Knowledge Base</h1>
-
-      <p>
-        Manage and access your organization's support policies and documents.
-      </p>
+      <p>Manage and access your organization's support policies and documents.</p>
     </div>
 
-    <button class="add-document-btn" disabled>
+    <button
+      type="button"
+      class="add-document-btn"
+      (click)="showCreateForm = !showCreateForm"
+      [disabled]="isLoading || isSaving"
+    >
       <span class="material-symbols-outlined">add</span>
-      Add Document
+      {{ showCreateForm ? 'Close Form' : 'Add Document' }}
     </button>
   </header>
+
+  <!-- Create Document Form -->
+  <section class="create-document-card" *ngIf="showCreateForm">
+    <div class="section-heading">
+      <div>
+        <h2>{{ isEditMode ? 'Edit Knowledge Document' : 'Add Knowledge Document' }}</h2>
+        <p>Enter the document details to save them to the Knowledge Base.</p>
+      </div>
+    </div>
+
+    <form (ngSubmit)="submitKnowledge()">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="docId">Document ID *</label>
+          <input
+            id="docId"
+            name="docId"
+            type="text"
+            [(ngModel)]="newDocument.docId"
+            placeholder="e.g. KB-REFUND-002"
+            required
+            [readonly]="isEditMode"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="title">Title *</label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            [(ngModel)]="newDocument.title"
+            placeholder="Document title"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="version">Version</label>
+          <input
+            id="version"
+            name="version"
+            type="text"
+            [(ngModel)]="newDocument.version"
+            placeholder="e.g. 1.0"
+          />
+        </div>
+
+        <div class="form-field">
+          <label for="audience">Audience</label>
+          <input
+            id="audience"
+            name="audience"
+            type="text"
+            [(ngModel)]="newDocument.audience"
+            placeholder="e.g. Support Team"
+          />
+        </div>
+
+        <div class="form-field full-width">
+          <label for="sourcePath">Source Path</label>
+          <input
+            id="sourcePath"
+            name="sourcePath"
+            type="text"
+            [(ngModel)]="newDocument.sourcePath"
+            placeholder="Optional source path"
+          />
+        </div>
+
+        <div class="form-field full-width">
+          <label for="content">Content *</label>
+          <textarea
+            id="content"
+            name="content"
+            rows="6"
+            [(ngModel)]="newDocument.content"
+            placeholder="Enter the policy or document content..."
+            required
+          ></textarea>
+        </div>
+      </div>
+
+      <p class="form-error" *ngIf="createErrorMessage">
+        {{ createErrorMessage }}
+      </p>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" (click)="cancelCreate()" [disabled]="isSaving">
+          Cancel
+        </button>
+
+        <button type="submit" class="save-btn" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : isEditMode ? 'Update Document' : 'Save Document' }}
+        </button>
+      </div>
+    </form>
+  </section>
 
   <!-- Search Section -->
   <section class="search-card">
@@ -27,7 +122,6 @@
       <div class="search-icon">
         <span class="material-symbols-outlined">menu_book</span>
       </div>
-
       <div>
         <h2>Search Knowledge Base</h2>
         <p>Find relevant policies and support documentation.</p>
@@ -36,28 +130,21 @@
 
     <div class="knowledge-search">
       <span class="material-symbols-outlined">search</span>
-
       <input
         type="text"
         [(ngModel)]="searchTerm"
         placeholder="Search policies, documents or keywords..."
       />
-
-      <button *ngIf="searchTerm" (click)="searchTerm = ''">
-        Clear
-      </button>
+      <button type="button" *ngIf="searchTerm" (click)="searchTerm = ''">Clear</button>
     </div>
   </section>
 
   <!-- Documents Section -->
   <section class="documents-section">
-
     <div class="section-heading">
       <div>
         <h2>Knowledge Documents</h2>
-        <p>
-          {{ filteredDocuments.length }} documents available
-        </p>
+        <p>{{ filteredDocuments.length }} documents available</p>
       </div>
     </div>
 
@@ -73,25 +160,17 @@
       <span class="material-symbols-outlined">error</span>
       <h3>Unable to load documents</h3>
       <p>{{ errorMessage }}</p>
-
-      <button (click)="loadKnowledge()">
-        Retry
-      </button>
+      <button type="button" (click)="loadKnowledge()">Retry</button>
     </div>
 
     <!-- Empty State -->
-    <div
-      class="empty-state"
-      *ngIf="!isLoading && !errorMessage && filteredDocuments.length === 0"
-    >
+    <div class="empty-state" *ngIf="!isLoading && !errorMessage && filteredDocuments.length === 0">
       <div class="empty-icon">
         <span class="material-symbols-outlined">description</span>
       </div>
-
       <h3>
         {{ searchTerm ? 'No matching documents found' : 'No documents available' }}
       </h3>
-
       <p>
         {{
           searchTerm
@@ -102,48 +181,35 @@
     </div>
 
     <!-- Actual API Documents -->
-    <div
-      class="documents-grid"
-      *ngIf="!isLoading && !errorMessage && filteredDocuments.length > 0"
-    >
-
-      <article
-        class="document-card"
-        *ngFor="let document of filteredDocuments"
-      >
-
+    <div class="documents-grid" *ngIf="!isLoading && !errorMessage && filteredDocuments.length > 0">
+      <article class="document-card" *ngFor="let document of filteredDocuments">
         <div class="document-card-header">
           <div class="document-icon">
             <span class="material-symbols-outlined">description</span>
           </div>
-
-          <span class="document-version">
-            v{{ document.version }}
-          </span>
+          <span class="document-version">v{{ document.version }}</span>
         </div>
 
         <h3>{{ document.title }}</h3>
-
-        <p class="document-id">
-          {{ document.docId }}
-        </p>
-
-        <p class="document-content">
-          {{ document.content }}
-        </p>
+        <p class="document-id">{{ document.docId }}</p>
+        <p class="document-content">{{ document.content }}</p>
 
         <div class="document-meta">
           <span>{{ document.audience }}</span>
-
-          <span>
-            {{ document.updatedAt | date:'mediumDate' }}
-          </span>
+          <span>{{ document.updatedAt | date: 'mediumDate' }}</span>
         </div>
 
+        <div class="document-actions">
+          <button type="button" class="edit-btn" (click)="editDocument(document)">
+            <span class="material-symbols-outlined">edit</span>
+            Edit
+          </button>
+          <button type="button" class="delete-btn" (click)="deleteDocument(document)">
+            <span class="material-symbols-outlined">delete</span>
+            Delete
+          </button>
+        </div>
       </article>
-
     </div>
-
   </section>
-
 </div>
