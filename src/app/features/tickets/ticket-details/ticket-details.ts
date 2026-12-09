@@ -1,4 +1,3 @@
-
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -17,9 +16,13 @@ export class TicketDetails {
 
   constructor(
     private route: ActivatedRoute,
-    private ticketData: TicketData
+    private ticketData: TicketData,
   ) {
     this.ticketId = this.route.snapshot.paramMap.get('id') || '';
     this.ticket = this.ticketData.getTicketById(this.ticketId);
+  }
+
+  ngOnInit() {
+    console.log('tickit details');
   }
 }
