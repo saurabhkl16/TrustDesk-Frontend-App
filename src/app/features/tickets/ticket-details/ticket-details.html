@@ -1,13 +1,27 @@
 
-<div class="ticket-details-page" *ngIf="ticket as currentTicket; else ticketNotFound">
+<div *ngIf="isLoading" class="ticket-not-found">
+  <p>Loading ticket details...</p>
+</div>
 
+<div *ngIf="!isLoading && errorMessage" class="ticket-not-found">
+  <h2>Unable to Load Ticket</h2>
+  <p>{{ errorMessage }}</p>
+  <button type="button" (click)="loadTicket()">Retry</button>
+  <a routerLink="/tickets">Back to Tickets</a>
+</div>
+
+<div
+  class="ticket-details-page"
+  *ngIf="!isLoading && !errorMessage && ticket as currentTicket"
+>
   <div class="page-header">
     <div>
       <a routerLink="/tickets" class="back-link">
         ← Back to Tickets
       </a>
+
       <h1>{{ currentTicket.subject }}</h1>
-      <p>Ticket ID: {{ currentTicket.id }}</p>
+      <p>Ticket ID: {{ currentTicket.ticketId }}</p>
     </div>
   </div>
 
@@ -18,7 +32,7 @@
 
       <div class="detail-item">
         <span>Ticket ID</span>
-        <strong>{{ currentTicket.id }}</strong>
+        <strong>{{ currentTicket.ticketId }}</strong>
       </div>
 
       <div class="detail-item">
@@ -27,23 +41,13 @@
       </div>
 
       <div class="detail-item">
-        <span>Category</span>
-        <strong>{{ currentTicket.category }}</strong>
-      </div>
-
-      <div class="detail-item">
-        <span>Priority</span>
-        <strong>{{ currentTicket.priority }}</strong>
+        <span>Channel</span>
+        <strong>{{ currentTicket.channel }}</strong>
       </div>
 
       <div class="detail-item">
         <span>Status</span>
         <strong>{{ currentTicket.status }}</strong>
-      </div>
-
-      <div class="detail-item">
-        <span>Order ID</span>
-        <strong>{{ currentTicket.orderId || 'Not available' }}</strong>
       </div>
 
       <div class="detail-item">
@@ -53,7 +57,7 @@
 
       <div class="description-section">
         <h4>Description</h4>
-        <p>{{ currentTicket.description }}</p>
+        <p>{{ currentTicket.body }}</p>
       </div>
     </div>
 
@@ -61,29 +65,93 @@
       <h3>Customer Information</h3>
 
       <div class="detail-item">
+        <span>Customer ID</span>
+        <strong>{{ currentTicket.customer.customerId }}</strong>
+      </div>
+
+      <div class="detail-item">
         <span>Customer Name</span>
-        <strong>{{ currentTicket.customer }}</strong>
+        <strong>{{ currentTicket.customer.name }}</strong>
       </div>
 
       <div class="detail-item">
         <span>Email Address</span>
-        <strong>{{ currentTicket.email }}</strong>
+        <strong>{{ currentTicket.customer.email }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Customer Tier</span>
+        <strong>{{ currentTicket.customer.tier }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Country</span>
+        <strong>{{ currentTicket.customer.country }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Verified</span>
+        <strong>{{ currentTicket.customer.verified ? 'Yes' : 'No' }}</strong>
+      </div>
+    </div>
+
+    <div class="details-card" *ngIf="currentTicket.order as order">
+      <h3>Order Information</h3>
+
+      <div class="detail-item">
+        <span>Order ID</span>
+        <strong>{{ order.orderId }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Order Status</span>
+        <strong>{{ order.status }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Placed At</span>
+        <strong>{{ order.placedAt ? (order.placedAt | date:'mediumDate') : 'Not available' }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Delivered At</span>
+        <strong>{{ order.deliveredAt ? (order.deliveredAt | date:'mediumDate') : 'Not delivered' }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Return Eligible Until</span>
+        <strong>{{ order.eligibleReturnUntil ? (order.eligibleReturnUntil | date:'mediumDate') : 'Not available' }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Order Total</span>
+        <strong>{{ order.total }} {{ order.currency }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Payment Status</span>
+        <strong>{{ order.paymentStatus }}</strong>
+      </div>
+
+      <div class="detail-item">
+        <span>Tracking Number</span>
+        <strong>{{ order.trackingNumber || 'Not available' }}</strong>
+      </div>
+
+      <div class="description-section">
+        <h4>Order Items</h4>
+
+        <div *ngFor="let item of order.items" class="detail-item">
+          <span>{{ item.name }} ({{ item.sku }})</span>
+          <strong>Qty: {{ item.quantity }}</strong>
+        </div>
       </div>
     </div>
 
     <div class="details-card ai-card">
       <h3>AI Assistant</h3>
       <p>AI-powered ticket analysis and response suggestions will appear here.</p>
-      <span class="coming-soon">Coming Soon</span>
     </div>
 
   </div>
 </div>
-
-<ng-template #ticketNotFound>
-  <div class="ticket-not-found">
-    <h2>Ticket Not Found</h2>
-    <p>The requested ticket does not exist.</p>
-    <a routerLink="/tickets">Back to Tickets</a>
-  </div>
-</ng-template>
