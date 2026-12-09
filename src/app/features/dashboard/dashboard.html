@@ -178,10 +178,6 @@
             <div class="stat-icon" [ngClass]="stat.color">
               <span class="material-symbols-outlined">{{ stat.icon }}</span>
             </div>
-
-            <span class="stat-change" [ngClass]="stat.color">
-              {{ stat.change }}
-            </span>
           </div>
 
           <h3>{{ stat.value }}</h3>
@@ -200,15 +196,24 @@
           <a routerLink="/tickets" class="view-all"> View all tickets → </a>
         </div>
 
-        <div class="table-wrapper">
+        <!-- Loading -->
+        <div class="no-results" *ngIf="isLoading">Loading tickets...</div>
+
+        <!-- Error -->
+        <div class="no-results" *ngIf="!isLoading && errorMessage">
+          <p>{{ errorMessage }}</p>
+          <button (click)="loadTickets()">Retry</button>
+        </div>
+
+        <div class="table-wrapper" *ngIf="!isLoading && !errorMessage">
           <table>
             <thead>
               <tr>
                 <th>Ticket ID</th>
                 <th>Subject</th>
                 <th>Customer</th>
-                <th>Priority</th>
                 <th>Status</th>
+                <th>Created At</th>
                 <th>Action</th>
               </tr>
             </thead>
@@ -216,21 +221,15 @@
             <tbody>
               <tr *ngFor="let ticket of filteredTickets">
                 <td>
-                  <a [routerLink]="['/tickets', ticket.id]" class="ticket-link">
-                    {{ ticket.id }}
+                  <a [routerLink]="['/tickets', ticket.ticketId]" class="ticket-link">
+                    {{ ticket.ticketId }}
                   </a>
                 </td>
+
                 <td>{{ ticket.subject }}</td>
-                <td>{{ ticket.customer }}</td>
 
-                <!-- Priority Badge -->
-                <td>
-                  <span class="priority-badge" [ngClass]="ticket.priority.toLowerCase()">
-                    {{ ticket.priority }}
-                  </span>
-                </td>
+                <td>{{ ticket.customer.name }}</td>
 
-                <!-- Status Badge -->
                 <td>
                   <span class="status-badge" [ngClass]="ticket.status.toLowerCase()">
                     {{ ticket.status }}
@@ -238,13 +237,18 @@
                 </td>
 
                 <td>
-                  <a [routerLink]="['/tickets', ticket.id]" class="view-details-btn">
+                  {{ ticket.createdAt | date: 'mediumDate' }}
+                </td>
+
+                <td>
+                  <a [routerLink]="['/tickets', ticket.ticketId]" class="view-details-btn">
                     View Details
                   </a>
                 </td>
               </tr>
+
               <tr *ngIf="filteredTickets.length === 0">
-                <td colspan="5" class="no-results">No matching tickets found.</td>
+                <td colspan="6" class="no-results">No matching tickets found.</td>
               </tr>
             </tbody>
           </table>
