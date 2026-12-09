@@ -37,7 +37,7 @@
       <div class="chat-body">
 
         <!-- Welcome Message -->
-        <div class="welcome-message">
+        <div class="welcome-message" *ngIf="conversations.length === 0">
           <div class="welcome-icon">
             <span class="material-symbols-outlined">auto_awesome</span>
           </div>
@@ -55,6 +55,7 @@
 
           <div class="conversation-item" *ngFor="let conversation of conversations">
 
+            <!-- User Message -->
             <div class="user-message">
               <div class="message-avatar">U</div>
 
@@ -64,6 +65,7 @@
               </div>
             </div>
 
+            <!-- AI Response -->
             <div class="ai-message">
               <div class="message-avatar ai-message-avatar">
                 <span class="material-symbols-outlined">smart_toy</span>
@@ -71,23 +73,60 @@
 
               <div class="message-content">
                 <span class="message-label">TrustDesk AI</span>
-                <p>{{ conversation.answer }}</p>
 
-                <div class="citations" *ngIf="conversation.citations.length > 0">
+                <p>{{ conversation.response.answer }}</p>
+
+                <!-- Citations -->
+                <div
+                  class="citations"
+                  *ngIf="conversation.response.citations?.length"
+                >
                   <strong>Knowledge Base Sources</strong>
 
-                  <span class="citation-tag" *ngFor="let citation of conversation.citations">
+                  <span
+                    class="citation-tag"
+                    *ngFor="let citation of conversation.response.citations"
+                  >
                     <span class="material-symbols-outlined">menu_book</span>
                     {{ citation }}
                   </span>
                 </div>
 
-                <small>{{ conversation.time }}</small>
+                <!-- Retrieved Documents -->
+                <div class="response-meta">
+                  Retrieved documents:
+                  {{ conversation.response.retrievedDocuments }}
+                </div>
+
+                <!-- Escalation Information -->
+                <div
+                  class="escalation-warning"
+                  *ngIf="conversation.response.escalationRequired"
+                >
+                  <strong>Human Escalation Required</strong>
+
+                  <p>{{ conversation.response.escalationReason }}</p>
+                </div>
+
+                <small>
+                  {{ conversation.time | date:'short' }}
+                </small>
               </div>
             </div>
 
           </div>
 
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-message" *ngIf="isLoading">
+          <span class="material-symbols-outlined">smart_toy</span>
+          <p>TrustDesk AI is generating an answer...</p>
+        </div>
+
+        <!-- API Error -->
+        <div class="api-error" *ngIf="errorMessage">
+          <p>{{ errorMessage }}</p>
         </div>
 
       </div>
@@ -98,8 +137,10 @@
 
         <div class="suggestions-list">
           <button
+            type="button"
             *ngFor="let suggestion of suggestedQuestions"
             (click)="useSuggestion(suggestion)"
+            [disabled]="isLoading"
           >
             {{ suggestion }}
           </button>
@@ -108,18 +149,24 @@
 
       <!-- Chat Input -->
       <form class="chat-input-area" (ngSubmit)="askQuestion()">
+
         <input
           type="text"
           name="question"
           [(ngModel)]="question"
           placeholder="Ask anything about support policies..."
           autocomplete="off"
+          [disabled]="isLoading"
         />
 
-        <button type="submit" [disabled]="!question.trim()">
+        <button
+          type="submit"
+          [disabled]="!question.trim() || isLoading"
+        >
           <span class="material-symbols-outlined">send</span>
-          Send
+          {{ isLoading ? 'Sending...' : 'Send' }}
         </button>
+
       </form>
 
       <p class="disclaimer">
@@ -138,8 +185,8 @@
 
         <h3>Knowledge Grounded</h3>
         <p>
-          Responses are designed to use your organization's knowledge base
-          and cite supporting documents.
+          Responses use your organization's knowledge base
+          and cite supporting documents when available.
         </p>
       </div>
 
@@ -162,7 +209,7 @@
 
         <h3>Conversation History</h3>
         <p>
-          Your current demo conversation is displayed in this chat.
+          {{ conversations.length }} conversation(s) in this session.
         </p>
       </div>
 

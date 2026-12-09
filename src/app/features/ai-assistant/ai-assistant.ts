@@ -1,8 +1,15 @@
-
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+
+import { AiApi, RAGAnswerResponse } from './ai-api';
+
+interface Conversation {
+  question: string;
+  response: RAGAnswerResponse;
+  time: Date;
+}
 
 @Component({
   selector: 'app-ai-assistant',
@@ -14,15 +21,10 @@ import { RouterLink } from '@angular/router';
 export class AiAssistant {
   question = '';
 
-  conversations = [
-    {
-      question: 'My BlueBuds Air arrived damaged. Can I get a replacement?',
-      answer:
-        'I can help review this request. According to KB-REFUND-001, damaged products may be eligible for a replacement or refund review if reported within 7 calendar days of delivery. Please confirm your delivery date. Human approval is required before a refund is processed.',
-      citations: ['KB-REFUND-001'],
-      time: 'Just now',
-    },
-  ];
+  conversations: Conversation[] = [];
+
+  isLoading = false;
+  errorMessage = '';
 
   suggestedQuestions = [
     'What is the refund policy?',
@@ -30,20 +32,47 @@ export class AiAssistant {
     'When can I escalate a ticket?',
   ];
 
+  constructor(
+    private aiApi: AiApi,
+    private changeDetector: ChangeDetectorRef,
+  ) {}
+
   askQuestion(): void {
-    if (!this.question.trim()) {
+    const userQuestion = this.question.trim();
+
+    if (!userQuestion || this.isLoading) {
       return;
     }
 
-    this.conversations.push({
-      question: this.question,
-      answer:
-        'Your question has been recorded. Connect the Spring Boot AI API to receive a knowledge-grounded answer with citations.',
-      citations: [],
-      time: 'Just now',
-    });
+    this.isLoading = true;
+    this.errorMessage = '';
 
-    this.question = '';
+    this.aiApi
+      .generateAnswer({
+        question: userQuestion,
+        topK: 5,
+      })
+      .subscribe({
+        next: (response) => {
+          this.conversations.unshift({
+            question: userQuestion,
+            response,
+            time: new Date(),
+          });
+
+          this.question = '';
+          this.isLoading = false;
+          this.changeDetector.markForCheck();
+        },
+        error: (error) => {
+          console.error('AI answer API failed:', error);
+
+          this.errorMessage = 'Unable to generate an answer. Please try again.';
+
+          this.isLoading = false;
+          this.changeDetector.markForCheck();
+        },
+      });
   }
 
   useSuggestion(question: string): void {

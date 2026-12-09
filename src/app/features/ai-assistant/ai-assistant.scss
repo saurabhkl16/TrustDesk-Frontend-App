@@ -418,3 +418,93 @@
     max-width: 85%;
   }
 }
+
+
+/* API Loading State */
+.loading-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 14px 16px;
+  background: #f8fafc;
+  border: 1px solid #e5eaf2;
+  border-radius: 10px;
+  color: #2563eb;
+
+  .material-symbols-outlined {
+    font-size: 23px;
+  }
+
+  p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+  }
+}
+
+/* API Error */
+.api-error {
+  margin: 15px 0;
+  padding: 13px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fef2f2;
+
+  p {
+    margin: 0;
+    color: #dc2626;
+    font-size: 13px;
+  }
+}
+
+/* Retrieved Documents */
+.response-meta {
+  margin: 12px 0;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* Escalation Warning */
+.escalation-warning {
+  margin: 14px 0;
+  padding: 13px 15px;
+  border: 1px solid #fed7aa;
+  border-radius: 9px;
+  background: #fff7ed;
+
+  strong {
+    color: #c2410c;
+    font-size: 12px;
+  }
+
+  p {
+    margin: 7px 0 0;
+    color: #9a3412;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* Disabled Suggestions */
+.suggestions-list button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Disabled Input */
+.chat-input-area input:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+/* Mobile adjustments */
+@media (max-width: 650px) {
+  .loading-message {
+    align-items: flex-start;
+  }
+
+  .escalation-warning {
+    padding: 11px;
+  }
+}
