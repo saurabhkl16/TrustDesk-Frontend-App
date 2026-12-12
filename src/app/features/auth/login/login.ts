@@ -2,7 +2,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
+
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-login',
@@ -12,18 +14,49 @@ import { RouterModule } from '@angular/router';
   styleUrl: './login.scss'
 })
 export class Login {
-  email = '';
+
+  username = '';
   password = '';
   rememberMe = false;
   showPassword = false;
   message = '';
+  isLoading = false;
+
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   onSubmit(): void {
-    if (!this.email || !this.password) {
-      this.message = 'Please enter your email and password.';
+
+    if (!this.username || !this.password) {
+      this.message = 'Please enter your username and password.';
       return;
     }
 
-    this.message = 'Login UI is working. Backend authentication will be connected later.';
+    this.message = '';
+    this.isLoading = true;
+
+    this.authService.login({
+      username: this.username,
+      password: this.password
+    }).subscribe({
+
+      next: () => {
+        this.isLoading = false;
+        this.router.navigate(['/dashboard']);
+      },
+
+      error: (error) => {
+        this.isLoading = false;
+
+        if (error.status === 401) {
+          this.message = 'Invalid username or password.';
+        } else {
+          this.message = 'Unable to login. Please try again.';
+        }
+      }
+
+    });
   }
 }

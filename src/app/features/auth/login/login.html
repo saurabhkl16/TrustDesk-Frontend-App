@@ -64,25 +64,28 @@
       </div>
 
       <form #loginForm="ngForm" (ngSubmit)="onSubmit()">
+
         <div class="form-group">
-          <label for="email">Email Address</label>
+          <label for="username">Username</label>
           <input
-            id="email"
-            type="email"
-            name="email"
-            placeholder="you@company.com"
-            [(ngModel)]="email"
+            id="username"
+            type="text"
+            name="username"
+            placeholder="Enter your username"
+            [(ngModel)]="username"
             required
-            email
-            #emailField="ngModel"
+            #usernameField="ngModel"
           />
-          <small class="error" *ngIf="emailField.invalid && emailField.touched">
-            Enter a valid email address.
+
+          <small class="error"
+            *ngIf="usernameField.invalid && usernameField.touched">
+            Username is agent.
           </small>
         </div>
 
         <div class="form-group">
           <label for="password">Password</label>
+
           <div class="password-wrapper">
             <input
               id="password"
@@ -93,6 +96,7 @@
               required
               #passwordField="ngModel"
             />
+
             <button
               type="button"
               class="password-toggle"
@@ -102,43 +106,38 @@
               {{ showPassword ? 'Hide' : 'Show' }}
             </button>
           </div>
-          <small class="error" *ngIf="passwordField.invalid && passwordField.touched">
-            Password is required.
+
+          <small class="error"
+            *ngIf="passwordField.invalid && passwordField.touched">
+            Password is agent@123.
           </small>
         </div>
 
         <div class="form-options">
           <label class="remember-option">
-            <input type="checkbox" name="rememberMe" [(ngModel)]="rememberMe" />
+            <input
+              type="checkbox"
+              name="rememberMe"
+              [(ngModel)]="rememberMe"
+            />
             <span>Remember me</span>
           </label>
-
-          <a routerLink="/forgot-password">Forgot password?</a>
         </div>
 
-        <button class="login-button" type="submit" [disabled]="loginForm.invalid">
-          Login
-          <span>→</span>
+        <button
+          class="login-button"
+          type="submit"
+          [disabled]="loginForm.invalid || isLoading"
+        >
+          {{ isLoading ? 'Signing in...' : 'Login' }}
+          <span *ngIf="!isLoading">→</span>
         </button>
 
-        <p class="feedback-message" *ngIf="message">{{ message }}</p>
+        <p class="feedback-message" *ngIf="message">
+          {{ message }}
+        </p>
+
       </form>
-
-      <div class="divider">
-        <span></span>
-        <p>or continue with</p>
-        <span></span>
-      </div>
-
-      <div class="social-buttons">
-        <button type="button" aria-label="Google sign in">G</button>
-        <button type="button" aria-label="Microsoft sign in">▦</button>
-      </div>
-
-      <p class="signup-text">
-        Don't have an account?
-        <a routerLink="/signup">Sign up</a>
-      </p>
     </div>
 
     <p class="copyright">© 2026 TrustDesk. All rights reserved.</p>
