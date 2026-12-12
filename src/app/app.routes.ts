@@ -13,6 +13,7 @@ import { Settings } from './features/settings/settings';
 
 export const routes: Routes = [
   { path: '', component: Login },
+  { path: 'login', component: Login },
   { path: 'signup', component: Signup },
   {
     path: 'forgot-password',

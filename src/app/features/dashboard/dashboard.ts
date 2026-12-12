@@ -1,10 +1,11 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
 import { TicketApi } from '../tickets/ticket-api';
 import { Ticket } from '../tickets/ticket.model';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -44,6 +45,8 @@ export class Dashboard implements OnInit {
   constructor(
     private ticketApi: TicketApi,
     private changeDetector: ChangeDetectorRef,
+    private authService: AuthService,
+    private router: Router,
   ) {}
 
   ngOnInit(): void {
@@ -136,6 +139,13 @@ export class Dashboard implements OnInit {
   closePopups(): void {
     this.showNotifications = false;
     this.showProfileMenu = false;
+  }
+
+  // LOGOUT
+  logout(): void {
+    this.authService.logout();
+    this.closePopups();
+    this.router.navigate(['/login']);
   }
 
   // MARK NOTIFICATIONS AS READ

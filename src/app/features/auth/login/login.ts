@@ -15,8 +15,8 @@ import { AuthService } from '../auth.service';
 })
 export class Login {
 
-  username = '';
-  password = '';
+  username = 'agent';
+  password = 'agent@123';
   rememberMe = false;
   showPassword = false;
   message = '';
