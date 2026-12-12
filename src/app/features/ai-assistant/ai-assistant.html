@@ -1,0 +1,219 @@
+
+<div class="ai-page">
+
+  <!-- Header -->
+  <header class="ai-header">
+    <div>
+      <a routerLink="/dashboard" class="back-link">
+        ← Dashboard
+      </a>
+      <h1>AI Assistant</h1>
+      <p>Get intelligent, knowledge-based answers for customer support.</p>
+    </div>
+
+    <div class="ai-status">
+      <span class="status-dot"></span>
+      AI Assistant
+    </div>
+  </header>
+
+  <!-- Assistant Layout -->
+  <div class="assistant-layout">
+
+    <!-- Chat Section -->
+    <section class="chat-card">
+
+      <div class="chat-header">
+        <div class="ai-avatar">
+          <span class="material-symbols-outlined">smart_toy</span>
+        </div>
+
+        <div>
+          <h3>TrustDesk AI</h3>
+          <p>Knowledge-powered support assistant</p>
+        </div>
+      </div>
+
+      <div class="chat-body">
+
+        <!-- Welcome Message -->
+        <div class="welcome-message" *ngIf="conversations.length === 0">
+          <div class="welcome-icon">
+            <span class="material-symbols-outlined">auto_awesome</span>
+          </div>
+
+          <h2>How can I help you today?</h2>
+
+          <p>
+            Ask questions about refunds, warranties, shipping policies
+            and customer support operations.
+          </p>
+        </div>
+
+        <!-- Conversations -->
+        <div class="conversation-list">
+
+          <div class="conversation-item" *ngFor="let conversation of conversations">
+
+            <!-- User Message -->
+            <div class="user-message">
+              <div class="message-avatar">U</div>
+
+              <div class="message-content">
+                <span class="message-label">You</span>
+                <p>{{ conversation.question }}</p>
+              </div>
+            </div>
+
+            <!-- AI Response -->
+            <div class="ai-message">
+              <div class="message-avatar ai-message-avatar">
+                <span class="material-symbols-outlined">smart_toy</span>
+              </div>
+
+              <div class="message-content">
+                <span class="message-label">TrustDesk AI</span>
+
+                <p>{{ conversation.response.answer }}</p>
+
+                <!-- Citations -->
+                <div
+                  class="citations"
+                  *ngIf="conversation.response.citations.length"
+                >
+                  <strong>Knowledge Base Sources</strong>
+
+                  <span
+                    class="citation-tag"
+                    *ngFor="let citation of conversation.response.citations"
+                  >
+                    <span class="material-symbols-outlined">menu_book</span>
+                    {{ citation }}
+                  </span>
+                </div>
+
+                <!-- Retrieved Documents -->
+                <div class="response-meta">
+                  Retrieved documents:
+                  {{ conversation.response.retrievedDocuments }}
+                </div>
+
+                <!-- Escalation Information -->
+                <div
+                  class="escalation-warning"
+                  *ngIf="conversation.response.escalationRequired"
+                >
+                  <strong>Human Escalation Required</strong>
+
+                  <p>{{ conversation.response.escalationReason }}</p>
+                </div>
+
+                <small>
+                  {{ conversation.time | date:'short' }}
+                </small>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Loading -->
+        <div class="loading-message" *ngIf="isLoading">
+          <span class="material-symbols-outlined">smart_toy</span>
+          <p>TrustDesk AI is generating an answer...</p>
+        </div>
+
+        <!-- API Error -->
+        <div class="api-error" *ngIf="errorMessage">
+          <p>{{ errorMessage }}</p>
+        </div>
+
+      </div>
+
+      <!-- Suggested Questions -->
+      <div class="suggestions-section">
+        <h4>Suggested Questions</h4>
+
+        <div class="suggestions-list">
+          <button
+            type="button"
+            *ngFor="let suggestion of suggestedQuestions"
+            (click)="useSuggestion(suggestion)"
+            [disabled]="isLoading"
+          >
+            {{ suggestion }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <form class="chat-input-area" (ngSubmit)="askQuestion()">
+
+        <input
+          type="text"
+          name="question"
+          [(ngModel)]="question"
+          placeholder="Ask anything about support policies..."
+          autocomplete="off"
+          [disabled]="isLoading"
+        />
+
+        <button
+          type="submit"
+          [disabled]="!question.trim() || isLoading"
+        >
+          <span class="material-symbols-outlined">send</span>
+          {{ isLoading ? 'Sending...' : 'Send' }}
+        </button>
+
+      </form>
+
+      <p class="disclaimer">
+        AI-generated responses should be reviewed before taking customer actions.
+      </p>
+
+    </section>
+
+    <!-- Right Sidebar -->
+    <aside class="assistant-sidebar">
+
+      <div class="info-card">
+        <div class="info-icon blue">
+          <span class="material-symbols-outlined">menu_book</span>
+        </div>
+
+        <h3>Knowledge Grounded</h3>
+        <p>
+          Responses use your organization's knowledge base
+          and cite supporting documents when available.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon green">
+          <span class="material-symbols-outlined">verified_user</span>
+        </div>
+
+        <h3>Safe Responses</h3>
+        <p>
+          Unsupported answers and sensitive actions should be reviewed
+          by a human support agent.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon orange">
+          <span class="material-symbols-outlined">history</span>
+        </div>
+
+        <h3>Conversation History</h3>
+        <p>
+          {{ conversations.length }} conversation(s) in this session.
+        </p>
+      </div>
+
+    </aside>
+
+  </div>
+</div>
