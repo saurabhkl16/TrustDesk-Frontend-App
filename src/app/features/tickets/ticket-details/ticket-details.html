@@ -1,4 +1,3 @@
-
 <div *ngIf="isLoading" class="ticket-not-found">
   <p>Loading ticket details...</p>
 </div>
@@ -10,15 +9,10 @@
   <a routerLink="/tickets">Back to Tickets</a>
 </div>
 
-<div
-  class="ticket-details-page"
-  *ngIf="!isLoading && !errorMessage && ticket as currentTicket"
->
+<div class="ticket-details-page" *ngIf="!isLoading && !errorMessage && ticket as currentTicket">
   <div class="page-header">
     <div>
-      <a routerLink="/tickets" class="back-link">
-        ← Back to Tickets
-      </a>
+      <a routerLink="/tickets" class="back-link"> ← Back to Tickets </a>
 
       <h1>{{ currentTicket.subject }}</h1>
       <p>Ticket ID: {{ currentTicket.ticketId }}</p>
@@ -26,7 +20,6 @@
   </div>
 
   <div class="details-grid">
-
     <div class="details-card">
       <h3>Ticket Information</h3>
 
@@ -52,7 +45,7 @@
 
       <div class="detail-item">
         <span>Created At</span>
-        <strong>{{ currentTicket.createdAt | date:'medium' }}</strong>
+        <strong>{{ currentTicket.createdAt | date: 'medium' }}</strong>
       </div>
 
       <div class="description-section">
@@ -110,17 +103,25 @@
 
       <div class="detail-item">
         <span>Placed At</span>
-        <strong>{{ order.placedAt ? (order.placedAt | date:'mediumDate') : 'Not available' }}</strong>
+        <strong>{{
+          order.placedAt ? (order.placedAt | date: 'mediumDate') : 'Not available'
+        }}</strong>
       </div>
 
       <div class="detail-item">
         <span>Delivered At</span>
-        <strong>{{ order.deliveredAt ? (order.deliveredAt | date:'mediumDate') : 'Not delivered' }}</strong>
+        <strong>{{
+          order.deliveredAt ? (order.deliveredAt | date: 'mediumDate') : 'Not delivered'
+        }}</strong>
       </div>
 
       <div class="detail-item">
         <span>Return Eligible Until</span>
-        <strong>{{ order.eligibleReturnUntil ? (order.eligibleReturnUntil | date:'mediumDate') : 'Not available' }}</strong>
+        <strong>{{
+          order.eligibleReturnUntil
+            ? (order.eligibleReturnUntil | date: 'mediumDate')
+            : 'Not available'
+        }}</strong>
       </div>
 
       <div class="detail-item">
@@ -150,8 +151,79 @@
 
     <div class="details-card ai-card">
       <h3>AI Assistant</h3>
-      <p>AI-powered ticket analysis and response suggestions will appear here.</p>
-    </div>
 
+      <p>Analyze this ticket using TrustDesk AI.</p>
+
+      <button type="button" (click)="processTicketWithAI()" [disabled]="isAiLoading">
+        {{ isAiLoading ? 'Processing Ticket...' : 'Process Ticket with AI' }}
+      </button>
+
+      <div *ngIf="isAiLoading" class="ai-loading">
+        <p>AI is analyzing the ticket. Please wait...</p>
+      </div>
+
+      <div *ngIf="aiErrorMessage" class="ai-error">
+        <p>{{ aiErrorMessage }}</p>
+      </div>
+
+      <div *ngIf="aiResponse as result" class="ai-result">
+        <h4>Ticket Triage Result</h4>
+
+        <div class="detail-item">
+          <span>Category</span>
+          <strong>{{ result.triage.category }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Priority</span>
+          <strong>{{ result.triage.priority }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Triage Escalation</span>
+          <strong>
+            {{ result.triage.escalationRequired ? 'Yes' : 'No' }}
+          </strong>
+        </div>
+
+        <h4>RAG Analysis Result</h4>
+
+        <div class="detail-item">
+          <span>Status</span>
+          <strong>{{ result.ragAnswer.status }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Retrieved Documents</span>
+          <strong>{{ result.ragAnswer.retrievedDocuments }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Escalation Required</span>
+          <strong>
+            {{ result.ragAnswer.escalationRequired ? 'Yes' : 'No' }}
+          </strong>
+        </div>
+
+        <div *ngIf="result.ragAnswer.escalationReason">
+          <h4>Escalation Reason</h4>
+          <p>{{ result.ragAnswer.escalationReason }}</p>
+        </div>
+
+        <h4>AI Generated Response</h4>
+        <p class="ai-answer">{{ result.ragAnswer.answer }}</p>
+
+        <div *ngIf="result.ragAnswer.citations.length">
+          <h4>Knowledge Citations</h4>
+          <ul>
+            <li *ngFor="let citation of result.ragAnswer.citations">
+              {{ citation }}
+            </li>
+          </ul>
+        </div>
+
+        <p *ngIf="!result.ragAnswer.citations.length">No knowledge citations available.</p>
+      </div>
+    </div>
   </div>
 </div>

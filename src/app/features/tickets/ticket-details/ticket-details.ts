@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TicketApi } from '../ticket-api';
 import { Ticket } from '../ticket.model';
+import { AiApi, RAGAnswerResponse, TicketSupportProcessResponse } from '../../ai-assistant/ai-api';
 
 @Component({
   selector: 'app-ticket-details',
@@ -16,11 +17,15 @@ export class TicketDetails {
   ticket: Ticket | undefined;
   isLoading = false;
   errorMessage = '';
+  aiResponse: TicketSupportProcessResponse | null = null;
+  isAiLoading = false;
+  aiErrorMessage = '';
 
   constructor(
     private route: ActivatedRoute,
     private ticketApi: TicketApi,
     private changeDetector: ChangeDetectorRef,
+    private aiApi: AiApi,
   ) {}
 
   ngOnInit(): void {
@@ -34,16 +39,16 @@ export class TicketDetails {
     this.loadTicket();
   }
 
-   loadTicket(): void {
+  loadTicket(): void {
     this.isLoading = true;
     this.errorMessage = '';
 
     this.ticketApi.getTicketById(this.ticketId).subscribe({
       next: (response) => {
-        console.log("res",response);
+        console.log('res', response);
         this.ticket = response;
         this.isLoading = false;
-        console.log("load stop");
+        console.log('load stop');
         this.changeDetector.markForCheck();
       },
       error: (error) => {
@@ -53,5 +58,36 @@ export class TicketDetails {
         this.changeDetector.markForCheck();
       },
     });
+  }
+
+  processTicketWithAI(): void {
+    if (!this.ticketId || this.isAiLoading) {
+      return;
+    }
+
+    this.isAiLoading = true;
+    this.aiErrorMessage = '';
+    this.aiResponse = null;
+
+    this.aiApi
+      .processTicket({
+        ticketId: this.ticketId,
+        topK: 5,
+      })
+      .subscribe({
+        next: (response) => {
+          this.aiResponse = response;
+          this.isAiLoading = false;
+          this.changeDetector.markForCheck();
+        },
+        error: (error) => {
+          console.error('Ticket AI processing failed:', error);
+
+          this.aiErrorMessage = error.error?.message || 'Unable to process ticket with AI.';
+
+          this.isAiLoading = false;
+          this.changeDetector.markForCheck();
+        },
+      });
   }
 }

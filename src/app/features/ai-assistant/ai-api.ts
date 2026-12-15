@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -27,12 +26,28 @@ export class AiApi {
 
   constructor(private http: HttpClient) {}
 
-  generateAnswer(
-    request: RAGQuestionRequest
-  ): Observable<RAGAnswerResponse> {
-    return this.http.post<RAGAnswerResponse>(
-      `${this.apiUrl}/answer`,
-      request
-    );
+  generateAnswer(request: RAGQuestionRequest): Observable<RAGAnswerResponse> {
+    return this.http.post<RAGAnswerResponse>(`${this.apiUrl}/answer`, request);
   }
+
+  processTicket(request: TicketSupportProcessRequest): Observable<TicketSupportProcessResponse> {
+    return this.http.post<TicketSupportProcessResponse>(`${this.apiUrl}/support/process`, request);
+  }
+}
+
+export interface TicketSupportProcessRequest {
+  ticketId: string;
+  topK: number;
+}
+
+export interface TicketTriageResponse {
+  category: string;
+  priority: string;
+  escalationRequired: boolean;
+  escalationReason: string | null;
+}
+
+export interface TicketSupportProcessResponse {
+  triage: TicketTriageResponse;
+  ragAnswer: RAGAnswerResponse;
 }
